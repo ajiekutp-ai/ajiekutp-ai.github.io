@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Admin — ARIE.NET</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        navy: { 800: '#1e293b', 900: '#0f172a', 950: '#020617' },
+                        electric: { 400: '#38bdf8', 500: '#0ea5e9', 600: '#0284c7' }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen font-sans">
+
+    <!-- HEADER ADMIN -->
+    <header class="bg-navy-900 text-white shadow-md sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-electric-500/20 border border-electric-400/30 flex items-center justify-center text-electric-400">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-base leading-tight">Panel Admin ARIE<span class="text-electric-400">.NET</span></h1>
+                    <p class="text-[11px] text-slate-300">Manajemen Data Pendaftar Pasang Baru</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <a href="index.html" class="text-xs bg-white/10 hover:bg-white/20 px-3 py-2 rounded-lg transition font-medium">
+                    <i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> Lihat Web User
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-5">
+
+        <!-- SUMMARY & ACTIONS -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-electric-50 text-electric-600 flex items-center justify-center text-xl font-bold">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <div>
+                    <p class="text-xs text-slate-500 font-medium">Total Pendaftar Tersimpan (Lokal Browser Ini)</p>
+                    <p id="total-count" class="text-2xl font-extrabold text-navy-900">0</p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <button onclick="renderAdminList()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 text-xs font-semibold transition">
+                    <i class="fa-solid fa-rotate mr-1"></i> Refresh
+                </button>
+                <button onclick="exportCSV()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
+                    <i class="fa-solid fa-file-excel mr-1"></i> Export CSV
+                </button>
+                <button onclick="clearAllData()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold transition border border-rose-200">
+                    <i class="fa-solid fa-trash mr-1"></i> Hapus Semua
+                </button>
+            </div>
+        </div>
+
+        <!-- SEARCH -->
+        <div class="relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-slate-400 text-sm"></i>
+            <input type="text" id="search-input" oninput="renderAdminList()" placeholder="Cari berdasarkan nama, no. tiket, nomor WA, atau alamat..."
+                class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-electric-500 outline-none text-sm shadow-sm">
+        </div>
+
+        <!-- LIST PENDAFTAR -->
+        <div id="admin-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Diisi oleh JavaScript -->
+        </div>
+
+    </main>
+
+    <!-- TOAST -->
+    <div id="toast" class="hidden fixed bottom-5 right-5 bg-navy-900 text-white px-4 py-3 rounded-xl shadow-xl text-xs font-medium flex items-center gap-2">
+        <i class="fa-solid fa-circle-check text-electric-400"></i>
+        <span id="toast-msg">Berhasil</span>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'arienet_registrations_v1';
+
+        function getRegistrations() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+            } catch {
+                return [];
+            }
+        }
+
+        function saveRegistrations(list) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        }
+
+        function formatWaNumber(raw) {
+            let num = (raw || '').replace(/[^0-9]/g, '');
+            if (num.startsWith('0')) num = '62' + num.slice(1);
+            return num;
+        }
+
+        function renderAdminList() {
+            const allList = getRegistrations();
+            const q = document.getElementById('search-input').value.trim().toLowerCase();
+            const filtered = allList.filter(item =>
+                (item.nama || '').toLowerCase().includes(q) ||
+                (item.ticketId || '').toLowerCase().includes(q) ||
+                (item.telp || '').toLowerCase().includes(q) ||
+                (item.alamat || '').toLowerCase().includes(q)
+            );
+
+            document.getElementById('total-count').textContent = allList.length;
+            const container = document.getElementById('admin-list');
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-12 text-center text-slate-400 text-sm">
+                        <i class="fa-solid fa-inbox text-4xl mb-3 block"></i>
+                        ${allList.length === 0 ? 'Belum ada data pendaftaran tersimpan di browser ini.' : 'Tidak ada data yang cocok dengan pencarian.'}
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map((item) => {
+                const waNum = formatWaNumber(item.telp);
+                const msg = encodeURIComponent(`Halo ${item.nama}, saya Admin ARIE.NET menindaklanjuti pendaftaran dengan tiket ${item.ticketId} (${item.paket}).`);
+                return `
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3 flex flex-col justify-between">
+                    <div class="space-y-1.5 text-xs">
+                        <div class="flex justify-between items-center border-b border-slate-100 pb-2">
+                            <span class="font-mono font-bold text-electric-600 text-sm">${item.ticketId}</span>
+                            <span class="text-[11px] text-slate-400">${item.waktu || '-'}</span>
+                        </div>
+                        <p class="font-bold text-navy-900 text-base pt-1">${item.nama}</p>
+                        <p class="text-slate-600"><i class="fa-brands fa-whatsapp text-emerald-500 mr-1.5"></i> ${item.telp} • <span class="font-medium">${item.layanan || 'Rumah / PPPoE'}</span></p>
+                        <p class="text-navy-900 font-semibold bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200 inline-block">${item.paket}</p>
+                        <p class="text-slate-600 pt-1"><i class="fa-solid fa-location-dot text-rose-500 mr-1.5"></i> ${item.alamat}</p>
+                        <p class="text-slate-500"><i class="fa-solid fa-note-sticky text-amber-500 mr-1.5"></i> Catatan: ${item.catatan || '-'}</p>
+                    </div>
+
+                    <div class="flex items-center gap-2 pt-3 border-t border-slate-100">
+                        <a href="https://wa.me/${waNum}?text=${msg}" target="_blank" class="flex-1 text-center py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold transition">
+                            <i class="fa-brands fa-whatsapp mr-1"></i> Chat Pelanggan
+                        </a>
+                        <button onclick="deleteOne('${item.ticketId}')" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold transition border border-rose-200" title="Hapus data ini">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        function deleteOne(ticketId) {
+            if (!confirm(`Hapus data tiket ${ticketId}?`)) return;
+            const list = getRegistrations().filter(item => item.ticketId !== ticketId);
+            saveRegistrations(list);
+            renderAdminList();
+            showToast(`Tiket ${ticketId} berhasil dihapus.`);
+        }
+
+        function clearAllData() {
+            if (!confirm('Yakin ingin menghapus SEMUA data pendaftar?')) return;
+            localStorage.removeItem(STORAGE_KEY);
+            renderAdminList();
+            showToast('Semua data pendaftar telah dihapus.');
+        }
+
+        function exportCSV() {
+            const list = getRegistrations();
+            if (list.length === 0) {
+                showToast('Tidak ada data untuk di-export.');
+                return;
+            }
+            const headers = ['Ticket ID', 'Waktu', 'Nama', 'No. Telp/WA', 'Paket', 'Layanan', 'Alamat', 'Catatan'];
+            const rows = list.map(i => [i.ticketId, i.waktu, i.nama, i.telp, i.paket, i.layanan, i.alamat, i.catatan]
+                .map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
+            const csv = [headers.join(','), ...rows].join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'pendaftar-arienet.csv';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add('hidden'), 3000);
+        }
+
+        window.addEventListener('DOMContentLoaded', renderAdminList);
+    </script>
+</body>
+</html>

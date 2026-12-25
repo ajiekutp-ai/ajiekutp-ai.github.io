@@ -1,0 +1,20 @@
+{
+  "name": "ARIE.NET — Internet Lokal Cepat & Stabil",
+  "short_name": "ARIE.NET",
+  "description": "Layanan Internet Fiber Optic & Hotspot Lokal Cepat, Stabil, dan Tanpa FUP.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0f172a",
+  "theme_color": "#0ea5e9",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

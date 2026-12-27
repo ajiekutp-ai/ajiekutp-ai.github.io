@@ -3,9 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#0f172a">
+    <meta name="theme-color" content="#0ea5e9">
     <meta name="description" content="ARIE.NET - Layanan Internet Fiber Optic & Hotspot Lokal Cepat, Stabil, dan Tanpa FUP.">
     <title>ARIE.NET — Internet Lokal Cepat & Stabil</title>
+
+    <!-- PWA Manifest & Icons (WAJIB ADA DI SINI) -->
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+    <link rel="apple-touch-icon" href="/icon-192.png">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -20,20 +26,10 @@
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
                     colors: {
-                        navy: {
-                            800: '#1e293b',
-                            900: '#0f172a',
-                            950: '#020617',
-                        },
-                        electric: {
-                            400: '#38bdf8',
-                            500: '#0ea5e9',
-                            600: '#0284c7',
-                        }
+                        navy: { 800: '#1e293b', 900: '#0f172a', 950: '#020617' },
+                        electric: { 400: '#38bdf8', 500: '#0ea5e9', 600: '#0284c7' }
                     }
                 }
             }
@@ -41,35 +37,18 @@
     </script>
 
     <style>
-        html {
-            scroll-behavior: smooth;
-            -webkit-tap-highlight-color: transparent;
-        }
-        body {
-            background-color: #f8fafc;
-            color: #0f172a;
-        }
-        .page-section {
-            animation: fadeIn 0.28s ease-out;
-        }
+        html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+        body { background-color: #f8fafc; color: #0f172a; }
+        .page-section { animation: fadeIn 0.28s ease-out; }
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        .pulse-dot {
-            animation: pulseGreen 2s infinite;
-        }
+        .pulse-dot { animation: pulseGreen 2s infinite; }
         @keyframes pulseGreen {
             0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
             70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
             100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
-        }
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
         }
     </style>
 </head>
@@ -79,16 +58,14 @@
     <div id="pwa-banner" class="bg-gradient-to-r from-navy-900 via-navy-800 to-electric-600 text-white px-4 py-2.5 text-sm shadow-md relative z-50">
         <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
-                <div class="w-9 h-9 rounded-xl bg-white/10 backdrop-blur flex items-center justify-center shrink-0 border border-white/20">
-                    <i class="fa-solid fa-wifi text-electric-400"></i>
-                </div>
+                <img src="/icon-192.png" alt="Logo ARIE.NET" class="w-9 h-9 rounded-xl shrink-0 border border-white/20 bg-navy-900">
                 <div class="truncate">
                     <p class="font-semibold leading-tight truncate">Install Aplikasi ARIE.NET</p>
                     <p class="text-xs text-slate-300 truncate">Akses lebih cepat, cek tagihan & lapor gangguan dari layar utama.</p>
                 </div>
             </div>
             <div class="flex items-center gap-2 shrink-0">
-                <button onclick="openInstallModal()" class="bg-electric-500 hover:bg-electric-400 text-white font-semibold px-3.5 py-1.5 rounded-lg text-xs transition shadow-sm flex items-center gap-1.5">
+                <button onclick="triggerPwaInstall()" class="bg-electric-500 hover:bg-electric-400 text-white font-semibold px-3.5 py-1.5 rounded-lg text-xs transition shadow-sm flex items-center gap-1.5">
                     <i class="fa-solid fa-download"></i> <span>Install</span>
                 </button>
                 <button onclick="dismissPwaBanner()" class="text-slate-300 hover:text-white p-1.5 rounded-lg transition" aria-label="Tutup banner">
@@ -101,7 +78,6 @@
     <!-- ==================== TOP HEADER (TANPA TOMBOL ADMIN) ==================== -->
     <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-40 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <!-- Brand Logo -->
             <button onclick="navigateTo('beranda')" class="flex items-center gap-2.5 group focus:outline-none">
                 <div class="w-10 h-10 rounded-xl bg-navy-900 flex items-center justify-center text-electric-400 shadow-md group-hover:bg-electric-600 group-hover:text-white transition">
                     <i class="fa-solid fa-tower-broadcast text-lg"></i>
@@ -112,7 +88,6 @@
                 </div>
             </button>
 
-            <!-- Desktop Navigation -->
             <nav class="hidden md:flex items-center gap-1">
                 <button onclick="navigateTo('beranda')" data-nav="beranda" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition">Beranda</button>
                 <button onclick="navigateTo('paket')" data-nav="paket" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition">Paket Internet</button>
@@ -122,7 +97,6 @@
                 <button onclick="navigateTo('bantuan')" data-nav="bantuan" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition">Bantuan</button>
             </nav>
 
-            <!-- Right Status Indicator -->
             <div class="flex items-center gap-2">
                 <div class="flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-700 px-3 py-1 rounded-full text-xs font-medium">
                     <span class="w-2 h-2 rounded-full bg-emerald-500 pulse-dot"></span>
@@ -132,10 +106,10 @@
         </div>
     </header>
 
-    <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+    <!-- ==================== MAIN CONTENT ==================== -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
 
-        <!-- ==================== 1. BERANDA ==================== -->
+        <!-- 1. BERANDA -->
         <section id="page-beranda" class="page-section space-y-8">
             <div class="relative overflow-hidden rounded-3xl bg-navy-900 text-white shadow-xl">
                 <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#0ea5e9_1px,transparent_1px)] [background-size:20px_20px]"></div>
@@ -189,7 +163,7 @@
                                     <p class="font-semibold text-sm">Lapor Gangguan</p>
                                     <p class="text-[11px] text-slate-400">LOS / Lambat / WiFi</p>
                                 </button>
-                                <button onclick="openInstallModal()" class="bg-navy-800/80 hover:bg-navy-800 border border-white/10 p-3.5 rounded-xl text-left transition group">
+                                <button onclick="triggerPwaInstall()" class="bg-navy-800/80 hover:bg-navy-800 border border-white/10 p-3.5 rounded-xl text-left transition group">
                                     <i class="fa-solid fa-mobile-screen-button text-cyan-300 text-lg mb-2 group-hover:scale-110 transition"></i>
                                     <p class="font-semibold text-sm">Install PWA</p>
                                     <p class="text-[11px] text-slate-400">Tambah ke layar HP</p>
@@ -237,18 +211,18 @@
                     <h2 class="text-2xl font-bold text-navy-900">Paket Rumah 20 Mbps cuma Rp175.000/bln</h2>
                     <p class="text-sm text-slate-600">Ideal untuk 4–6 perangkat bersamaan: streaming HD, belajar online, dan sosial media lancar.</p>
                 </div>
-                <button onclick="selectPackageAndRegister('Paket Rumah 20 Mbps - Rp150.000/bln', 'Rumah / PPPoE')" class="shrink-0 bg-navy-900 hover:bg-electric-600 text-white font-semibold px-6 py-3.5 rounded-xl transition shadow-md flex items-center gap-2 text-sm">
+                <button onclick="selectPackageAndRegister('Paket Rumah 20 Mbps - Rp175.000/bln', 'Rumah / PPPoE')" class="shrink-0 bg-navy-900 hover:bg-electric-600 text-white font-semibold px-6 py-3.5 rounded-xl transition shadow-md flex items-center gap-2 text-sm">
                     Pilih Paket 20 Mbps <i class="fa-solid fa-arrow-right"></i>
                 </button>
             </div>
         </section>
 
-        <!-- ==================== 2. PAKET INTERNET ==================== -->
+        <!-- 2. PAKET INTERNET -->
         <section id="page-paket" class="page-section hidden space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div>
                     <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900">Paket Internet ARIE.NET</h2>
-                    <p class="text-sm text-slate-600 mt-1">Pilih layanan sesuai kebutuhan rumah, usaha, maupun penggunaan harian.</p>
+                    <p class="text-sm text-slate-600 mt-1">Pilih layanan sesuai kebutuhan rumah maupun usaha Anda.</p>
                 </div>
                 <div class="inline-flex bg-slate-200/80 p-1 rounded-xl self-start sm:self-auto">
                     <button id="tab-pppoe" onclick="switchPackageTab('pppoe')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-navy-900 shadow-sm">
@@ -258,7 +232,6 @@
             </div>
 
             <div id="grid-pppoe" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-                <!-- 10 Mbps -->
                 <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-lg transition flex flex-col justify-between">
                     <div>
                         <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Starter</span>
@@ -274,12 +247,11 @@
                             <li><i class="fa-solid fa-check text-emerald-500 mr-2"></i> Pinjam pakai Modem WiFi</li>
                         </ul>
                     </div>
-                    <button onclick="selectPackageAndRegister('Paket Rumah 10 Mbps - Rp100.000/bln', 'Rumah / PPPoE')" class="mt-6 w-full py-2.5 rounded-xl border-2 border-navy-900 text-navy-900 hover:bg-navy-900 hover:text-white font-semibold text-sm transition">
+                    <button onclick="selectPackageAndRegister('Paket Rumah 10 Mbps - Rp130.000/bln', 'Rumah / PPPoE')" class="mt-6 w-full py-2.5 rounded-xl border-2 border-navy-900 text-navy-900 hover:bg-navy-900 hover:text-white font-semibold text-sm transition">
                         Pilih Paket
                     </button>
                 </div>
 
-                <!-- 20 Mbps -->
                 <div class="bg-navy-900 text-white rounded-2xl border-2 border-electric-500 p-6 shadow-xl relative flex flex-col justify-between transform md:-translate-y-1">
                     <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-electric-500 to-cyan-400 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow">
                         Paling Populer
@@ -298,12 +270,11 @@
                             <li><i class="fa-solid fa-check text-electric-400 mr-2"></i> Gratis Pemasangan*</li>
                         </ul>
                     </div>
-                    <button onclick="selectPackageAndRegister('Paket Rumah 20 Mbps - Rp150.000/bln', 'Rumah / PPPoE')" class="mt-6 w-full py-2.5 rounded-xl bg-electric-500 hover:bg-electric-400 text-white font-semibold text-sm transition shadow-lg shadow-electric-500/30">
+                    <button onclick="selectPackageAndRegister('Paket Rumah 20 Mbps - Rp175.000/bln', 'Rumah / PPPoE')" class="mt-6 w-full py-2.5 rounded-xl bg-electric-500 hover:bg-electric-400 text-white font-semibold text-sm transition shadow-lg shadow-electric-500/30">
                         Pilih Paket
                     </button>
                 </div>
 
-                <!-- 30 Mbps -->
                 <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-lg transition flex flex-col justify-between">
                     <div>
                         <span class="text-xs font-bold text-electric-600 uppercase tracking-wider">WFH & Gaming</span>
@@ -324,7 +295,6 @@
                     </button>
                 </div>
 
-                <!-- 50 Mbps -->
                 <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-lg transition flex flex-col justify-between">
                     <div>
                         <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider">Usaha / UMKM</span>
@@ -345,73 +315,59 @@
                     </button>
                 </div>
             </div>
-
-            <p class="text-xs text-slate-500 text-center pt-2">*Syarat dan ketentuan berlaku. Harga belum termasuk PPN jika berlaku untuk layanan korporasi.</p>
         </section>
 
-        <!-- ==================== 3. PENDAFTARAN (PASANG BARU) ==================== -->
+        <!-- 3. PENDAFTARAN -->
         <section id="page-daftar" class="page-section hidden max-w-3xl mx-auto space-y-6">
-            <div class="text-center sm:text-left">
+            <div>
                 <span class="inline-block bg-electric-50 text-electric-600 text-xs font-bold px-3 py-1 rounded-full mb-2">FORMULIR ONLINE</span>
                 <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900">Daftar Pasang Baru</h2>
-                <p class="text-sm text-slate-600 mt-1">Isi data diri dan alamat lengkap Anda. Tim survei ARIE.NET akan segera menghubungi melalui WhatsApp.</p>
+                <p class="text-sm text-slate-600 mt-1">Isi data diri dan alamat lengkap Anda. Tim survei ARIE.NET akan menghubungi melalui WhatsApp.</p>
             </div>
 
             <form id="registration-form" onsubmit="handleRegistrationSubmit(event)" class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
                         <label for="reg-nama" class="block text-xs font-semibold text-navy-900 mb-1.5">Nama Lengkap Pelanggan <span class="text-rose-500">*</span></label>
-                        <div class="relative">
-                            <i class="fa-solid fa-user absolute left-3.5 top-3.5 text-slate-400 text-sm"></i>
-                            <input type="text" id="reg-nama" required placeholder="Contoh: Budi Santoso"
-                                class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 focus:border-electric-500 focus:ring-2 focus:ring-electric-500/20 outline-none text-sm transition">
-                        </div>
+                        <input type="text" id="reg-nama" required placeholder="Contoh: Budi Santoso" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-electric-500 outline-none text-sm">
                     </div>
-
                     <div>
                         <label for="reg-telp" class="block text-xs font-semibold text-navy-900 mb-1.5">Nomor Telepon / WhatsApp <span class="text-rose-500">*</span></label>
-                        <div class="relative">
-                            <i class="fa-brands fa-whatsapp absolute left-3.5 top-3.5 text-emerald-500 text-base"></i>
-                            <input type="tel" id="reg-telp" required placeholder="Contoh: 081234567890" pattern="[0-9+\-\s]{9,16}"
-                                class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 focus:border-electric-500 focus:ring-2 focus:ring-electric-500/20 outline-none text-sm transition">
-                        </div>
+                        <input type="tel" id="reg-telp" required placeholder="Contoh: 081234567890" pattern="[0-9+\-\s]{9,16}" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-electric-500 outline-none text-sm">
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
                         <label for="reg-paket" class="block text-xs font-semibold text-navy-900 mb-1.5">Pilihan Paket Internet <span class="text-rose-500">*</span></label>
-                        <select id="reg-paket" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-electric-500 focus:ring-2 focus:ring-electric-500/20 outline-none text-sm bg-white transition">
+                        <select id="reg-paket" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-electric-500 outline-none text-sm bg-white">
                             <option value="">-- Pilih Paket --</option>
-                            <option value="Paket Rumah 10 Mbps - Rp100.000/bln">Paket Rumah 10 Mbps - Rp130.000/bln</option>
-                            <option value="Paket Rumah 20 Mbps - Rp150.000/bln">Paket Rumah 20 Mbps - Rp175.000/bln (Populer)</option>
+                            <option value="Paket Rumah 10 Mbps - Rp130.000/bln">Paket Rumah 10 Mbps - Rp130.000/bln</option>
+                            <option value="Paket Rumah 20 Mbps - Rp175.000/bln">Paket Rumah 20 Mbps - Rp175.000/bln (Populer)</option>
                             <option value="Paket Rumah 30 Mbps - Rp200.000/bln">Paket Rumah 30 Mbps - Rp200.000/bln</option>
-                            <option value="Paket Rumah 50 Mbps - Rp275.000/bln">Paket Rumah 50 Mbps - Rp250.000/bln</option>
+                            <option value="Paket Rumah 50 Mbps - Rp275.000/bln">Paket Rumah 50 Mbps - Rp275.000/bln</option>
                         </select>
                     </div>
-
                     <div>
                         <label for="reg-layanan" class="block text-xs font-semibold text-navy-900 mb-1.5">Jenis Layanan <span class="text-rose-500">*</span></label>
-                        <select id="reg-layanan" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-electric-500 focus:ring-2 focus:ring-electric-500/20 outline-none text-sm bg-white transition">
-                            <option value="Rumah / PPPoE">Rumah</option>
+                        <select id="reg-layanan" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-electric-500 outline-none text-sm bg-white">
+                            <option value="Rumah / PPPoE">Rumah / PPPoE</option>
                         </select>
                     </div>
                 </div>
 
                 <div>
                     <label for="reg-alamat" class="block text-xs font-semibold text-navy-900 mb-1.5">Alamat Rumah Lengkap <span class="text-rose-500">*</span></label>
-                    <textarea id="reg-alamat" rows="3" required placeholder="Jalan, RT/RW, Desa/Kelurahan, Kecamatan, serta patokan rumah (misal: dekat Masjid Al-Ikhlas)"
-                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-electric-500 focus:ring-2 focus:ring-electric-500/20 outline-none text-sm transition"></textarea>
+                    <textarea id="reg-alamat" rows="3" required placeholder="Jalan, RT/RW, Desa/Kelurahan, Kecamatan, serta patokan rumah" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-electric-500 outline-none text-sm"></textarea>
                 </div>
 
                 <div>
                     <label for="reg-catatan" class="block text-xs font-semibold text-navy-900 mb-1.5">Catatan Tambahan / Jadwal Survei (Opsional)</label>
-                    <input type="text" id="reg-catatan" placeholder="Contoh: Rumah kosong pagi, bisa survei setelah jam 14.00"
-                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-electric-500 focus:ring-2 focus:ring-electric-500/20 outline-none text-sm transition">
+                    <input type="text" id="reg-catatan" placeholder="Contoh: Bisa survei setelah jam 14.00" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-electric-500 outline-none text-sm">
                 </div>
 
                 <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-100">
-                    <p class="text-[11px] text-slate-500"><i class="fa-solid fa-lock text-slate-400 mr-1"></i> Data Anda hanya digunakan untuk keperluan survei & pemasangan ARIE.NET.</p>
+                    <p class="text-[11px] text-slate-500"><i class="fa-solid fa-lock text-slate-400 mr-1"></i> Data dikirim ke WhatsApp admin ARIE.NET.</p>
                     <button type="submit" class="w-full sm:w-auto bg-electric-500 hover:bg-electric-600 text-white font-bold px-8 py-3 rounded-xl shadow-lg shadow-electric-500/25 transition flex items-center justify-center gap-2 text-sm">
                         <i class="fa-solid fa-paper-plane"></i> Kirim Pendaftaran
                     </button>
@@ -419,7 +375,7 @@
             </form>
         </section>
 
-        <!-- ==================== 4. CEK AREA & STATUS JARINGAN ==================== -->
+        <!-- 4. CEK AREA -->
         <section id="page-area" class="page-section hidden space-y-6">
             <div>
                 <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900">Cek Area & Status Jaringan</h2>
@@ -432,184 +388,93 @@
                         <i class="fa-solid fa-map-location-dot text-electric-500"></i> Simulasi Cek Cakupan ODP
                     </h3>
                     <div class="flex gap-2">
-                        <input type="text" id="area-input" placeholder="Ketik nama desa/kelurahan (mis: Sukamaju, Karanganyar, Lowokwaru)"
-                            class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 focus:border-electric-500 outline-none text-sm"
-                            onkeydown="if(event.key==='Enter') checkCoverage()">
-                        <button onclick="checkCoverage()" class="bg-navy-900 hover:bg-electric-600 text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition shrink-0">
-                            Cek Area
-                        </button>
+                        <input type="text" id="area-input" placeholder="Ketik nama desa/kelurahan (mis: Sukamaju, Karanganyar)" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 focus:border-electric-500 outline-none text-sm" onkeydown="if(event.key==='Enter') checkCoverage()">
+                        <button onclick="checkCoverage()" class="bg-navy-900 hover:bg-electric-600 text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition shrink-0">Cek Area</button>
                     </div>
-
                     <div class="flex flex-wrap gap-2 text-xs">
                         <span class="text-slate-500 py-1">Contoh cepat:</span>
-                        <button onclick="quickArea('Sukamaju')" class="bg-slate-100 hover:bg-slate-200 text-navy-900 px-3 py-1 rounded-full transition">Sukamaju</button>
-                        <button onclick="quickArea('Karanganyar')" class="bg-slate-100 hover:bg-slate-200 text-navy-900 px-3 py-1 rounded-full transition">Karanganyar</button>
-                        <button onclick="quickArea('Sidoarjo')" class="bg-slate-100 hover:bg-slate-200 text-navy-900 px-3 py-1 rounded-full transition">Sidoarjo</button>
-                        <button onclick="quickArea('Harapan Jaya')" class="bg-slate-100 hover:bg-slate-200 text-navy-900 px-3 py-1 rounded-full transition">Harapan Jaya</button>
+                        <button onclick="quickArea('Sukamaju')" class="bg-slate-100 hover:bg-slate-200 text-navy-900 px-3 py-1 rounded-full">Sukamaju</button>
+                        <button onclick="quickArea('Karanganyar')" class="bg-slate-100 hover:bg-slate-200 text-navy-900 px-3 py-1 rounded-full">Karanganyar</button>
+                        <button onclick="quickArea('Harapan Jaya')" class="bg-slate-100 hover:bg-slate-200 text-navy-900 px-3 py-1 rounded-full">Harapan Jaya</button>
                     </div>
-
                     <div id="area-result" class="hidden rounded-2xl p-4 border text-sm"></div>
                 </div>
 
                 <div class="lg:col-span-5 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
-                    <div class="flex items-center justify-between">
-                        <h3 class="font-bold text-lg text-navy-900">Status Server & OLT</h3>
-                        <span class="text-[11px] font-semibold bg-emerald-100 text-emerald-700 px-2.5 py-1 rounded-full">Live Monitor</span>
-                    </div>
-                    <div class="space-y-3">
+                    <h3 class="font-bold text-lg text-navy-900">Status Server & OLT</h3>
+                    <div class="space-y-3 text-xs">
                         <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
-                            <div>
-                                <p class="font-semibold text-sm text-navy-900">OLT Pusat - Sektor A</p>
-                                <p class="text-[11px] text-slate-500">Uptime 99.9% • Latency 4ms</p>
-                            </div>
-                            <span class="text-xs font-bold text-emerald-600 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Normal</span>
+                            <div><p class="font-semibold text-sm text-navy-900">OLT Pusat - Sektor A</p><p class="text-slate-500">Uptime 99.9% • Latency 4ms</p></div>
+                            <span class="font-bold text-emerald-600">Normal</span>
                         </div>
                         <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
-                            <div>
-                                <p class="font-semibold text-sm text-navy-900">OLT Timur - Sektor B</p>
-                                <p class="text-[11px] text-slate-500">Uptime 99.6% • Latency 6ms</p>
-                            </div>
-                            <span class="text-xs font-bold text-emerald-600 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Normal</span>
-                        </div>
-                        <div class="flex items-center justify-between p-3 rounded-xl bg-amber-50 border border-amber-200">
-                            <div>
-                                <p class="font-semibold text-sm text-navy-900">Maintenance Terjadwal</p>
-                                <p class="text-[11px] text-amber-700">Sektor C - Perapihan kabel (28 Des, 01:00–03:00 WIB)</p>
-                            </div>
-                            <span class="text-xs font-bold text-amber-700">Info</span>
+                            <div><p class="font-semibold text-sm text-navy-900">OLT Timur - Sektor B</p><p class="text-slate-500">Uptime 99.6% • Latency 6ms</p></div>
+                            <span class="font-bold text-emerald-600">Normal</span>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ==================== 5. CEK TAGIHAN & BAYAR ==================== -->
+        <!-- 5. CEK TAGIHAN -->
         <section id="page-tagihan" class="page-section hidden max-w-3xl mx-auto space-y-6">
             <div>
                 <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900">Cek Tagihan & Pembayaran</h2>
-                <p class="text-sm text-slate-600 mt-1">Masukkan ID Pelanggan atau Nomor HP terdaftar untuk melihat status tagihan bulanan Anda.</p>
+                <p class="text-sm text-slate-600 mt-1">Masukkan ID Pelanggan atau Nomor HP terdaftar.</p>
             </div>
-
             <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
                 <div class="flex flex-col sm:flex-row gap-3">
-                    <input type="text" id="bill-input" placeholder="Masukkan ID Pelanggan (cth: ARIE001) atau No. HP"
-                        class="flex-1 px-4 py-3 rounded-xl border border-slate-300 focus:border-electric-500 outline-none text-sm"
-                        onkeydown="if(event.key==='Enter') checkBill()">
-                    <button onclick="checkBill()" class="bg-electric-500 hover:bg-electric-600 text-white font-semibold px-6 py-3 rounded-xl text-sm transition shadow-sm shrink-0">
-                        <i class="fa-solid fa-magnifying-glass mr-1.5"></i> Cek Tagihan
-                    </button>
+                    <input type="text" id="bill-input" placeholder="Masukkan ID Pelanggan (cth: ARIE001)" class="flex-1 px-4 py-3 rounded-xl border border-slate-300 focus:border-electric-500 outline-none text-sm" onkeydown="if(event.key==='Enter') checkBill()">
+                    <button onclick="checkBill()" class="bg-electric-500 hover:bg-electric-600 text-white font-semibold px-6 py-3 rounded-xl text-sm transition shrink-0">Cek Tagihan</button>
                 </div>
-                <div class="flex flex-wrap gap-2 text-xs">
-                    <span class="text-slate-500 py-1">Data dummy uji coba:</span>
-                    <button onclick="quickBill('ARIE001')" class="bg-slate-100 hover:bg-slate-200 text-navy-900 px-3 py-1 rounded-full font-mono transition">ARIE001</button>
-                    <button onclick="quickBill('ARIE002')" class="bg-slate-100 hover:bg-slate-200 text-navy-900 px-3 py-1 rounded-full font-mono transition">ARIE002</button>
-                    <button onclick="quickBill('081298765432')" class="bg-slate-100 hover:bg-slate-200 text-navy-900 px-3 py-1 rounded-full font-mono transition">081298765432</button>
-                </div>
-
                 <div id="bill-result" class="hidden pt-4 border-t border-slate-100"></div>
             </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div class="bg-white rounded-2xl p-4 border border-slate-200 flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-electric-50 text-electric-600 flex items-center justify-center text-lg"><i class="fa-solid fa-qrcode"></i></div>
-                    <div>
-                        <p class="font-bold text-sm text-navy-900">QRIS Otomatis</p>
-                        <p class="text-[11px] text-slate-500"><b>OVO : 081805014637</b></p>
-                        <p class="text-[11px] text-slate-500"><b>DANA : 081805014637</b></p>
-                    </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+                <div class="bg-white rounded-2xl p-4 border border-slate-200">
+                    <p class="font-bold text-sm text-navy-900">E-Wallet</p>
+                    <p class="text-slate-600 mt-1">OVO / DANA: <b>081805014637</b></p>
                 </div>
-                <div class="bg-white rounded-2xl p-4 border border-slate-200 flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-lg"><i class="fa-solid fa-building-columns"></i></div>
-                    <div>
-                        <p class="font-bold text-sm text-navy-900">Transfer Bank</p>
-                        <p class="text-[11px] text-slate-500"><b>BRI : 081805014637</b></p>
-                    </div>
+                <div class="bg-white rounded-2xl p-4 border border-slate-200">
+                    <p class="font-bold text-sm text-navy-900">Transfer Bank</p>
+                    <p class="text-slate-600 mt-1">BRI: <b>081805014637</b></p>
                 </div>
-                <div class="bg-white rounded-2xl p-4 border border-slate-200 flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg"><i class="fa-solid fa-store"></i></div>
-                    <div>
-                        <p class="font-bold text-sm text-navy-900">Loket / PPOB</p>
-                        <p class="text-[11px] text-slate-500">Alfamart, Indomaret & Agen</p>
-                    </div>
+                <div class="bg-white rounded-2xl p-4 border border-slate-200">
+                    <p class="font-bold text-sm text-navy-900">Loket / PPOB</p>
+                    <p class="text-slate-600 mt-1">Alfamart, Indomaret & Agen</p>
                 </div>
             </div>
         </section>
 
-        <!-- ==================== 6. BANTUAN & LAPOR GANGGUAN ==================== -->
+        <!-- 6. BANTUAN -->
         <section id="page-bantuan" class="page-section hidden space-y-6">
             <div>
                 <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900">Lapor Gangguan & Bantuan</h2>
-                <p class="text-sm text-slate-600 mt-1">Ada kendala koneksi? Laporkan di sini agar teknisi lokal kami segera menindaklanjuti.</p>
+                <p class="text-sm text-slate-600 mt-1">Kirim laporan kendala langsung ke WhatsApp teknisi ARIE.NET.</p>
             </div>
-
-            <div class="grid lg:grid-cols-12 gap-6">
-                <div class="lg:col-span-7 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
-                    <h3 class="font-bold text-lg text-navy-900 mb-4 flex items-center gap-2">
-                        <i class="fa-solid fa-triangle-exclamation text-amber-500"></i> Form Laporan Kendala
-                    </h3>
-                    <form id="ticket-form" onsubmit="handleTicketSubmit(event)" class="space-y-4">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-xs font-semibold text-navy-900 mb-1">Nama Pelanggan <span class="text-rose-500">*</span></label>
-                                <input type="text" id="tkt-nama" required placeholder="Nama sesuai tagihan" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-electric-500 outline-none text-sm">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-navy-900 mb-1">ID Pelanggan / No. HP <span class="text-rose-500">*</span></label>
-                                <input type="text" id="tkt-id" required placeholder="Contoh: ARIE001 / 0812..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-electric-500 outline-none text-sm">
-                            </div>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-navy-900 mb-1">Jenis Kendala <span class="text-rose-500">*</span></label>
-                            <select id="tkt-jenis" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-electric-500 outline-none text-sm bg-white">
-                                <option value="Lampu Merah / LOS">Lampu Merah / LOS (Kabel Putus / Tidak Ada Sinyal)</option>
-                                <option value="Koneksi Lambat / Sering Putus">Koneksi Lambat / Sering Putus</option>
-                                <option value="Ganti Password WiFi">Permintaan Ganti Nama / Password WiFi</option>
-                                <option value="Pindah Lokasi / Relokasi">Permintaan Pindah Lokasi / Relokasi</option>
-                                <option value="Lainnya">Kendala Lainnya</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-navy-900 mb-1">Keterangan Tambahan</label>
-                            <textarea id="tkt-ket" rows="3" placeholder="Ceritakan singkat kendala yang dialami (misal: lampu PON kedip merah sejak jam 10 pagi)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-electric-500 outline-none text-sm"></textarea>
-                        </div>
-                        <button type="submit" class="w-full sm:w-auto bg-navy-900 hover:bg-electric-600 text-white font-semibold px-6 py-2.5 rounded-xl text-sm transition flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-paper-plane"></i> Kirim Laporan Gangguan
-                        </button>
-                    </form>
-                </div>
-
-                <div class="lg:col-span-5 space-y-3">
-                    <h3 class="font-bold text-lg text-navy-900 mb-2">Pertanyaan Umum (FAQ)</h3>
-                    <details class="bg-white rounded-2xl border border-slate-200 p-4 group" open>
-                        <summary class="font-semibold text-sm text-navy-900 cursor-pointer flex justify-between items-center list-none">
-                            Apa yang harus dilakukan jika modem mati / LOS merah?
-                            <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition"></i>
-                        </summary>
-                        <p class="text-xs text-slate-600 mt-2 leading-relaxed">Coba matikan modem selama 30 detik lalu nyalakan kembali. Jika lampu indikator LOS tetap berkedip merah, kemungkinan kabel fiber tertekuk/putus—segera kirim laporan di samping.</p>
-                    </details>
-                    <details class="bg-white rounded-2xl border border-slate-200 p-4 group">
-                        <summary class="font-semibold text-sm text-navy-900 cursor-pointer flex justify-between items-center list-none">
-                            Kapan jatuh tempo pembayaran bulanan?
-                            <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition"></i>
-                        </summary>
-                        <p class="text-xs text-slate-600 mt-2 leading-relaxed">Jatuh tempo standar setiap tanggal 10 setiap bulan. Pelanggan dapat membayar lebih awal mulai tanggal 1 untuk menghindari isolir otomatis.</p>
-                    </details>
-                    <details class="bg-white rounded-2xl border border-slate-200 p-4 group">
-                        <summary class="font-semibold text-sm text-navy-900 cursor-pointer flex justify-between items-center list-none">
-                            Berapa lama proses pemasangan baru?
-                            <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition"></i>
-                        </summary>
-                        <p class="text-xs text-slate-600 mt-2 leading-relaxed">Jika lokasi Anda berada di area ODP aktif, pemasangan biasanya selesai dalam 1×24 jam setelah pendaftaran dikonfirmasi.</p>
-                    </details>
-                </div>
+            <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm max-w-2xl">
+                <form id="ticket-form" onsubmit="handleTicketSubmit(event)" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <input type="text" id="tkt-nama" required placeholder="Nama Pelanggan" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        <input type="text" id="tkt-id" required placeholder="ID Pelanggan / No. HP" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    </div>
+                    <select id="tkt-jenis" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+                        <option value="Lampu Merah / LOS">Lampu Merah / LOS</option>
+                        <option value="Koneksi Lambat / Sering Putus">Koneksi Lambat / Sering Putus</option>
+                        <option value="Ganti Password WiFi">Ganti Password WiFi</option>
+                    </select>
+                    <textarea id="tkt-ket" rows="3" placeholder="Keterangan singkat kendala..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
+                    <button type="submit" class="bg-emerald-500 hover:bg-emerald-600 text-white font-semibold px-6 py-2.5 rounded-xl text-sm transition">
+                        <i class="fa-brands fa-whatsapp mr-1.5"></i> Kirim Laporan via WhatsApp
+                    </button>
+                </form>
             </div>
         </section>
 
     </main>
 
-    <!-- ==================== FOOTER (TANPA LINK ADMIN) ==================== -->
+    <!-- FOOTER (TANPA LINK ADMIN) -->
     <footer class="hidden md:block bg-white border-t border-slate-200 mt-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex items-center justify-between text-xs text-slate-500">
             <p>© 2026 <strong>ARIE.NET</strong> — Layanan Internet Lokal Cepat & Terpercaya.</p>
             <div class="flex items-center gap-4">
                 <a href="javascript:void(0)" onclick="navigateTo('area')" class="hover:text-electric-600">Status Jaringan</a>
@@ -618,324 +483,220 @@
         </div>
     </footer>
 
-    <!-- ==================== BOTTOM NAVIGATION BAR (MOBILE) ==================== -->
-    <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur border-t border-slate-200 z-40 px-2 py-1.5 shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
+    <!-- BOTTOM NAV (MOBILE) -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur border-t border-slate-200 z-40 px-2 py-1.5">
         <div class="grid grid-cols-5 gap-1">
-            <button onclick="navigateTo('beranda')" data-mnav="beranda" class="mnav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-medium transition">
-                <i class="fa-solid fa-house text-base mb-0.5"></i>
-                <span>Beranda</span>
-            </button>
-            <button onclick="navigateTo('paket')" data-mnav="paket" class="mnav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-medium transition">
-                <i class="fa-solid fa-tags text-base mb-0.5"></i>
-                <span>Paket</span>
-            </button>
-            <button onclick="navigateTo('daftar')" data-mnav="daftar" class="mnav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-medium transition">
-                <div class="w-9 h-9 -mt-5 rounded-full bg-electric-500 text-white shadow-lg shadow-electric-500/40 flex items-center justify-center border-2 border-white">
-                    <i class="fa-solid fa-plus text-sm"></i>
-                </div>
-                <span class="mt-0.5 font-semibold text-navy-900">Daftar</span>
-            </button>
-            <button onclick="navigateTo('tagihan')" data-mnav="tagihan" class="mnav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-medium transition">
-                <i class="fa-solid fa-file-invoice-dollar text-base mb-0.5"></i>
-                <span>Tagihan</span>
-            </button>
-            <button onclick="navigateTo('bantuan')" data-mnav="bantuan" class="mnav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-medium transition">
-                <i class="fa-solid fa-headset text-base mb-0.5"></i>
-                <span>Bantuan</span>
-            </button>
+            <button onclick="navigateTo('beranda')" data-mnav="beranda" class="mnav-btn flex flex-col items-center py-1 text-[10px] font-medium"><i class="fa-solid fa-house text-base mb-0.5"></i><span>Beranda</span></button>
+            <button onclick="navigateTo('paket')" data-mnav="paket" class="mnav-btn flex flex-col items-center py-1 text-[10px] font-medium"><i class="fa-solid fa-tags text-base mb-0.5"></i><span>Paket</span></button>
+            <button onclick="navigateTo('daftar')" data-mnav="daftar" class="mnav-btn flex flex-col items-center py-1 text-[10px] font-medium"><div class="w-9 h-9 -mt-5 rounded-full bg-electric-500 text-white flex items-center justify-center border-2 border-white"><i class="fa-solid fa-plus text-sm"></i></div><span class="mt-0.5 font-semibold text-navy-900">Daftar</span></button>
+            <button onclick="navigateTo('tagihan')" data-mnav="tagihan" class="mnav-btn flex flex-col items-center py-1 text-[10px] font-medium"><i class="fa-solid fa-file-invoice-dollar text-base mb-0.5"></i><span>Tagihan</span></button>
+            <button onclick="navigateTo('bantuan')" data-mnav="bantuan" class="mnav-btn flex flex-col items-center py-1 text-[10px] font-medium"><i class="fa-solid fa-headset text-base mb-0.5"></i><span>Bantuan</span></button>
         </div>
     </nav>
 
-    <!-- ==================== MODAL: KONFIRMASI PENDAFTARAN ==================== -->
+    <!-- MODAL KONFIRMASI PENDAFTARAN -->
     <div id="modal-success" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/60 backdrop-blur-sm">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl space-y-5 animate-[fadeIn_0.2s_ease-out]">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-5">
             <div class="text-center space-y-2">
-                <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto">
-                    <i class="fa-solid fa-circle-check"></i>
-                </div>
+                <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto"><i class="fa-solid fa-circle-check"></i></div>
                 <h3 class="text-xl font-extrabold text-navy-900">Pendaftaran Berhasil!</h3>
-                <p class="text-xs text-slate-500">Data pendaftaran Anda telah tersimpan. Silakan simpan nomor tiket berikut.</p>
+                <p class="text-xs text-slate-500">Tiket: <strong id="modal-ticket-id" class="font-mono text-electric-600"></strong></p>
             </div>
-
-            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2 text-xs">
-                <div class="flex justify-between items-center pb-2 border-b border-slate-200">
-                    <span class="text-slate-500">Nomor Tiket</span>
-                    <span id="modal-ticket-id" class="font-mono font-bold text-electric-600 text-sm">ARIE-0000</span>
-                </div>
-                <div class="flex justify-between"><span class="text-slate-500">Nama</span><span id="modal-nama" class="font-semibold text-navy-900 text-right"></span></div>
-                <div class="flex justify-between"><span class="text-slate-500">No. WA</span><span id="modal-telp" class="font-semibold text-navy-900 text-right"></span></div>
-                <div class="flex justify-between"><span class="text-slate-500">Paket</span><span id="modal-paket" class="font-semibold text-navy-900 text-right max-w-[60%]"></span></div>
+            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-1.5 text-xs">
+                <div class="flex justify-between"><span class="text-slate-500">Nama</span><span id="modal-nama" class="font-semibold"></span></div>
+                <div class="flex justify-between"><span class="text-slate-500">No. WA</span><span id="modal-telp" class="font-semibold"></span></div>
+                <div class="flex justify-between"><span class="text-slate-500">Paket</span><span id="modal-paket" class="font-semibold text-right max-w-[60%]"></span></div>
             </div>
-
-            <div class="space-y-2.5">
-                <a id="modal-wa-link" href="#" target="_blank" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm transition flex items-center justify-center gap-2 shadow-md">
-                    <i class="fa-brands fa-whatsapp text-lg"></i> Kirim via WhatsApp
-                </a>
-                <button onclick="closeSuccessModal()" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 font-semibold text-sm transition">
-                    Tutup
-                </button>
+            <div class="space-y-2">
+                <a id="modal-wa-link" href="#" target="_blank" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm flex items-center justify-center gap-2"><i class="fa-brands fa-whatsapp text-lg"></i> Kirim via WhatsApp</a>
+                <button onclick="closeSuccessModal()" class="w-full py-2.5 rounded-xl bg-slate-100 text-navy-900 font-semibold text-sm">Tutup</button>
             </div>
         </div>
     </div>
 
-    <!-- ==================== MODAL: SIMULASI INSTALL PWA ==================== -->
+    <!-- MODAL PANDUAN INSTALL PWA -->
     <div id="modal-install" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/60 backdrop-blur-sm">
         <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4">
             <div class="flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                    <div class="w-11 h-11 rounded-2xl bg-navy-900 text-electric-400 flex items-center justify-center text-xl">
-                        <i class="fa-solid fa-tower-broadcast"></i>
-                    </div>
-                    <div>
-                        <h3 class="font-extrabold text-navy-900 leading-tight">Install ARIE.NET</h3>
-                        <p class="text-[11px] text-slate-500">Web App (PWA) • Ringan & Cepat</p>
-                    </div>
-                </div>
-                <button onclick="closeInstallModal()" class="text-slate-400 hover:text-navy-900 p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
+                <h3 class="font-extrabold text-navy-900">Install ARIE.NET</h3>
+                <button onclick="closeInstallModal()" class="text-slate-400 hover:text-navy-900"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
-            <p class="text-xs text-slate-600 leading-relaxed">
-                Tambahkan <strong>ARIE.NET</strong> ke layar utama HP Anda agar mudah dibuka seperti aplikasi native untuk cek tagihan, cek gangguan, dan pendaftaran.
-            </p>
+            <p class="text-xs text-slate-600 leading-relaxed">Jika prompt instal otomatis belum muncul, gunakan menu browser:</p>
             <div class="bg-slate-50 rounded-xl p-3 text-[11px] text-slate-600 space-y-1 border border-slate-200">
-                <p><i class="fa-brands fa-android text-emerald-500 mr-1.5"></i> <strong>Android (Chrome):</strong> Klik ikon menu (⋮) → <em>Tambahkan ke layar utama</em>.</p>
-                <p><i class="fa-brands fa-apple text-slate-700 mr-1.5"></i> <strong>iPhone (Safari):</strong> Klik ikon Bagikan → <em>Add to Home Screen</em>.</p>
+                <p><strong>Android (Chrome):</strong> Menu (⋮) → <em>Instal aplikasi</em> / <em>Tambahkan ke layar utama</em>.</p>
+                <p><strong>iPhone (Safari):</strong> Bagikan → <em>Add to Home Screen</em>.</p>
             </div>
-            <button onclick="simulateInstallSuccess()" class="w-full py-2.5 rounded-xl bg-electric-500 hover:bg-electric-600 text-white font-semibold text-sm transition">
-                Simulasikan Install Sekarang
-            </button>
+            <button onclick="closeInstallModal()" class="w-full py-2.5 rounded-xl bg-electric-500 text-white font-semibold text-sm">Mengerti</button>
         </div>
     </div>
 
-    <!-- ==================== TOAST NOTIFICATION ==================== -->
-    <div id="toast" class="hidden fixed top-20 right-4 z-[60] bg-navy-900 text-white px-4 py-3 rounded-xl shadow-xl text-xs font-medium flex items-center gap-2.5 max-w-xs border border-white/10">
-        <i id="toast-icon" class="fa-solid fa-circle-info text-electric-400"></i>
+    <!-- TOAST -->
+    <div id="toast" class="hidden fixed top-20 right-4 z-[60] bg-navy-900 text-white px-4 py-3 rounded-xl shadow-xl text-xs font-medium">
         <span id="toast-msg">Notifikasi</span>
     </div>
 
-    <!-- ==================== JAVASCRIPT LOGIC (TANPA ADMIN) ==================== -->
     <script>
-        const STORAGE_KEY = 'arienet_registrations_v1';
+        const NO_WA_ADMIN = "6281805014637";
+        const STORAGE_KEY = "arienet_registrations_v1";
+        let deferredPrompt = null;
 
         const DUMMY_BILLS = {
-            'ARIE001': { id: 'ARIE001', nama: 'Budi Santoso', telp: '081234567890', paket: 'Paket Rumah 20 Mbps', periode: 'Desember 2026', nominal: 'Rp150.000', status: 'Belum Bayar' },
-            'ARIE002': { id: 'ARIE002', nama: 'Siti Aminah', telp: '081298765432', paket: 'Paket Rumah 10 Mbps', periode: 'Desember 2026', nominal: 'Rp100.000', status: 'Lunas' },
-            '081298765432': { id: 'ARIE002', nama: 'Siti Aminah', telp: '081298765432', paket: 'Paket Rumah 10 Mbps', periode: 'Desember 2026', nominal: 'Rp100.000', status: 'Lunas' }
+            "ARIE001": { id: "ARIE001", nama: "Budi Santoso", paket: "Paket Rumah 20 Mbps", periode: "Desember 2026", nominal: "Rp175.000", status: "Belum Bayar" },
+            "ARIE002": { id: "ARIE002", nama: "Siti Aminah", paket: "Paket Rumah 10 Mbps", periode: "Desember 2026", nominal: "Rp130.000", status: "Lunas" }
         };
 
         const COVERAGE_AREAS = [
-            { name: 'sukamaju', status: 'tersedia', info: 'ODP-SKM-04 tersedia (jarak ±80m). Gratis biaya pemasangan berlaku!' },
-            { name: 'karanganyar', status: 'tersedia', info: 'ODP-KRG-02 tersedia (jarak ±120m). Siap pasang 1×24 jam.' },
-            { name: 'lowokwaru', status: 'tersedia', info: 'ODP-LWK-07 tersedia. Sinyal Fiber Optic penuh.' },
-            { name: 'harapan jaya', status: 'terbatas', info: 'Port ODP saat ini hampir penuh (sisa 1 port). Mohon segera daftar untuk survei.' },
-            { name: 'sidoarjo', status: 'belum', info: 'Mohon maaf, area ini belum terjangkau jaringan Fiber kami. Kami catat untuk perluasan.' }
+            { name: "sukamaju", status: "tersedia", info: "ODP-SKM-04 tersedia (jarak ±80m). Gratis biaya pemasangan berlaku!" },
+            { name: "karanganyar", status: "tersedia", info: "ODP-KRG-02 tersedia (jarak ±120m). Siap pasang 1×24 jam." },
+            { name: "harapan jaya", status: "terbatas", info: "Port ODP hampir penuh (sisa 1 port). Segera daftar untuk survei." }
         ];
 
         function navigateTo(pageId) {
-            document.querySelectorAll('.page-section').forEach(sec => sec.classList.add('hidden'));
-            const target = document.getElementById('page-' + pageId);
-            if (target) target.classList.remove('hidden');
+            document.querySelectorAll(".page-section").forEach(sec => sec.classList.add("hidden"));
+            const target = document.getElementById("page-" + pageId);
+            if (target) target.classList.remove("hidden");
 
-            document.querySelectorAll('.nav-btn').forEach(btn => {
-                if (btn.dataset.nav === pageId) {
-                    btn.className = 'nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold bg-electric-50 text-electric-600 transition';
-                } else {
-                    btn.className = 'nav-btn px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-navy-900 transition';
-                }
+            document.querySelectorAll(".nav-btn").forEach(btn => {
+                btn.className = btn.dataset.nav === pageId
+                    ? "nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold bg-electric-50 text-electric-600 transition"
+                    : "nav-btn px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-navy-900 transition";
             });
 
-            document.querySelectorAll('.mnav-btn').forEach(btn => {
-                if (btn.dataset.mnav === pageId && pageId !== 'daftar') {
-                    btn.classList.add('text-electric-600');
-                    btn.classList.remove('text-slate-500');
-                } else if (btn.dataset.mnav !== 'daftar') {
-                    btn.classList.remove('text-electric-600');
-                    btn.classList.add('text-slate-500');
+            document.querySelectorAll(".mnav-btn").forEach(btn => {
+                if (btn.dataset.mnav !== "daftar") {
+                    btn.classList.toggle("text-electric-600", btn.dataset.mnav === pageId);
+                    btn.classList.toggle("text-slate-500", btn.dataset.mnav !== pageId);
                 }
             });
-
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
-        function switchPackageTab(tab) {
-            const gridPppoe = document.getElementById('grid-pppoe');
-            if (gridPppoe) gridPppoe.classList.remove('hidden');
+        function switchPackageTab() {
+            document.getElementById("grid-pppoe").classList.remove("hidden");
         }
 
         function selectPackageAndRegister(paketValue, layananValue) {
-            navigateTo('daftar');
-            document.getElementById('reg-paket').value = paketValue;
-            document.getElementById('reg-layanan').value = layananValue;
-            showToast('Paket "' + paketValue + '" dipilih!', 'success');
+            navigateTo("daftar");
+            document.getElementById("reg-paket").value = paketValue;
+            document.getElementById("reg-layanan").value = layananValue;
+            showToast("Paket dipilih: " + paketValue);
         }
 
         function getRegistrations() {
-            try {
-                return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-            } catch {
-                return [];
-            }
+            try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch { return []; }
         }
 
         function handleRegistrationSubmit(e) {
             e.preventDefault();
-            const nama = document.getElementById('reg-nama').value.trim();
-            const telp = document.getElementById('reg-telp').value.trim();
-            const paket = document.getElementById('reg-paket').value;
-            const layanan = document.getElementById('reg-layanan').value;
-            const alamat = document.getElementById('reg-alamat').value.trim();
-            const catatan = document.getElementById('reg-catatan').value.trim() || '-';
+            const nama = document.getElementById("reg-nama").value.trim();
+            const telp = document.getElementById("reg-telp").value.trim();
+            const paket = document.getElementById("reg-paket").value;
+            const layanan = document.getElementById("reg-layanan").value;
+            const alamat = document.getElementById("reg-alamat").value.trim();
+            const catatan = document.getElementById("reg-catatan").value.trim() || "-";
 
-            const ticketId = 'ARIE-' + Math.floor(1000 + Math.random() * 9000);
-            const newEntry = {
-                ticketId,
-                nama,
-                telp,
-                paket,
-                layanan,
-                alamat,
-                catatan,
-                waktu: new Date().toLocaleString('id-ID')
-            };
-
+            const ticketId = "ARIE-" + Math.floor(1000 + Math.random() * 9000);
             const list = getRegistrations();
-            list.unshift(newEntry);
+            list.unshift({ ticketId, nama, telp, paket, layanan, alamat, catatan, waktu: new Date().toLocaleString("id-ID") });
             localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
 
-            document.getElementById('modal-ticket-id').textContent = ticketId;
-            document.getElementById('modal-nama').textContent = nama;
-            document.getElementById('modal-telp').textContent = telp;
-            document.getElementById('modal-paket').textContent = paket;
+            document.getElementById("modal-ticket-id").textContent = ticketId;
+            document.getElementById("modal-nama").textContent = nama;
+            document.getElementById("modal-telp").textContent = telp;
+            document.getElementById("modal-paket").textContent = paket;
 
-            const waText = `Halo Admin ARIE.NET,%0ASaya ingin mendaftar pasang baru internet:%0A%0A*No. Tiket:* ${ticketId}%0A*Nama:* ${nama}%0A*No. WA:* ${telp}%0A*Paket:* ${paket}%0A*Layanan:* ${layanan}%0A*Alamat:* ${alamat}%0A*Catatan:* ${catatan}`;
-            document.getElementById('modal-wa-link').href = `https://wa.me/6281805014637?text=${waText}`;
-
-            document.getElementById('modal-success').classList.remove('hidden');
+            const waText = `Halo Admin ARIE.NET,%0ASaya ingin mendaftar pasang baru:%0A*Tiket:* ${ticketId}%0A*Nama:* ${nama}%0A*No. WA:* ${telp}%0A*Paket:* ${paket}%0A*Alamat:* ${alamat}%0A*Catatan:* ${catatan}`;
+            document.getElementById("modal-wa-link").href = `https://wa.me/${NO_WA_ADMIN}?text=${waText}`;
+            document.getElementById("modal-success").classList.remove("hidden");
             e.target.reset();
         }
 
         function closeSuccessModal() {
-            document.getElementById('modal-success').classList.add('hidden');
+            document.getElementById("modal-success").classList.add("hidden");
         }
 
         function quickArea(name) {
-            document.getElementById('area-input').value = name;
+            document.getElementById("area-input").value = name;
             checkCoverage();
         }
 
         function checkCoverage() {
-            const q = document.getElementById('area-input').value.trim().toLowerCase();
-            const resultBox = document.getElementById('area-result');
-            if (!q) {
-                showToast('Masukkan nama desa atau kelurahan terlebih dahulu.', 'info');
-                return;
-            }
-
+            const q = document.getElementById("area-input").value.trim().toLowerCase();
+            const box = document.getElementById("area-result");
+            if (!q) return showToast("Masukkan nama desa/kelurahan.");
             const found = COVERAGE_AREAS.find(a => q.includes(a.name) || a.name.includes(q));
-            resultBox.classList.remove('hidden');
-
-            if (found && found.status === 'tersedia') {
-                resultBox.className = 'rounded-2xl p-4 border bg-emerald-50 border-emerald-200 text-emerald-900 text-sm';
-                resultBox.innerHTML = `<p class="font-bold flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-600"></i> Area Terjangkau!</p><p class="text-xs mt-1 text-emerald-800">${found.info}</p><button onclick="navigateTo('daftar')" class="mt-3 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition">Daftar Sekarang</button>`;
-            } else if (found && found.status === 'terbatas') {
-                resultBox.className = 'rounded-2xl p-4 border bg-amber-50 border-amber-200 text-amber-900 text-sm';
-                resultBox.innerHTML = `<p class="font-bold flex items-center gap-2"><i class="fa-solid fa-circle-exclamation text-amber-600"></i> Port ODP Terbatas</p><p class="text-xs mt-1 text-amber-800">${found.info}</p>`;
+            box.classList.remove("hidden");
+            if (found && found.status === "tersedia") {
+                box.className = "rounded-2xl p-4 border bg-emerald-50 border-emerald-200 text-emerald-900 text-sm";
+                box.innerHTML = `<p class="font-bold">Area Terjangkau!</p><p class="text-xs mt-1">${found.info}</p>`;
+            } else if (found && found.status === "terbatas") {
+                box.className = "rounded-2xl p-4 border bg-amber-50 border-amber-200 text-amber-900 text-sm";
+                box.innerHTML = `<p class="font-bold">Port ODP Terbatas</p><p class="text-xs mt-1">${found.info}</p>`;
             } else {
-                resultBox.className = 'rounded-2xl p-4 border bg-slate-100 border-slate-300 text-slate-800 text-sm';
-                resultBox.innerHTML = `<p class="font-bold flex items-center gap-2"><i class="fa-solid fa-location-crosshairs text-slate-500"></i> Dalam Perencanaan</p><p class="text-xs mt-1 text-slate-600">Lokasi "${document.getElementById('area-input').value}" belum masuk daftar otomatis. Silakan kirim pendaftaran untuk kami bantu cek survei manual.</p>`;
+                box.className = "rounded-2xl p-4 border bg-slate-100 border-slate-300 text-slate-800 text-sm";
+                box.innerHTML = `<p class="font-bold">Perlu Cek Manual</p><p class="text-xs mt-1">Silakan kirim pendaftaran untuk survei lokasi.</p>`;
             }
-        }
-
-        function quickBill(val) {
-            document.getElementById('bill-input').value = val;
-            checkBill();
         }
 
         function checkBill() {
-            const key = document.getElementById('bill-input').value.trim().toUpperCase();
-            const res = document.getElementById('bill-result');
-            if (!key) {
-                showToast('Masukkan ID Pelanggan atau No. HP terlebih dahulu.', 'info');
-                return;
-            }
-
-            const bill = DUMMY_BILLS[key] || DUMMY_BILLS[document.getElementById('bill-input').value.trim()];
-            res.classList.remove('hidden');
-
+            const key = document.getElementById("bill-input").value.trim().toUpperCase();
+            const res = document.getElementById("bill-result");
+            const bill = DUMMY_BILLS[key];
+            res.classList.remove("hidden");
             if (!bill) {
-                res.innerHTML = `<div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-medium"><i class="fa-solid fa-circle-xmark mr-1.5"></i> Data tagihan untuk <strong>${key}</strong> tidak ditemukan. Coba gunakan contoh: <strong>ARIE001</strong> atau <strong>ARIE002</strong>.</div>`;
+                res.innerHTML = `<p class="text-xs text-rose-700 bg-rose-50 border border-rose-200 p-3 rounded-xl">ID tidak ditemukan. Coba <strong>ARIE001</strong> atau <strong>ARIE002</strong>.</p>`;
                 return;
             }
-
-            const isPaid = bill.status === 'Lunas';
-            res.innerHTML = `
-                <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-3">
-                    <div class="flex items-center justify-between border-b border-slate-200 pb-3">
-                        <div>
-                            <p class="text-xs text-slate-500">ID Pelanggan: <span class="font-mono font-bold text-navy-900">${bill.id}</span></p>
-                            <p class="font-bold text-base text-navy-900">${bill.nama}</p>
-                        </div>
-                        <span class="px-3 py-1 rounded-full text-xs font-bold ${isPaid ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
-                            ${bill.status}
-                        </span>
-                    </div>
-                    <div class="grid grid-cols-2 gap-2 text-xs">
-                        <div><span class="text-slate-500 block">Paket</span><strong class="text-navy-900">${bill.paket}</strong></div>
-                        <div><span class="text-slate-500 block">Periode</span><strong class="text-navy-900">${bill.periode}</strong></div>
-                    </div>
-                    <div class="flex items-center justify-between pt-3 border-t border-slate-200">
-                        <div>
-                            <span class="text-[11px] text-slate-500 block">Total Tagihan</span>
-                            <span class="text-xl font-extrabold text-navy-900">${bill.nominal}</span>
-                        </div>
-                        ${isPaid
-                            ? `<span class="text-xs text-emerald-600 font-semibold"><i class="fa-solid fa-check-double mr-1"></i> Terima kasih!</span>`
-                            : `<button onclick="showToast('Simulasi: Silakan transfer ke OVO/DANA/BRI 081805014637.', 'success')" class="bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold px-5 py-2.5 rounded-xl transition shadow-sm">Bayar Sekarang</button>`
-                        }
-                    </div>
-                </div>
-            `;
+            res.innerHTML = `<div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 text-xs space-y-2"><div class="flex justify-between"><strong>${bill.nama} (${bill.id})</strong><span class="font-bold ${bill.status === 'Lunas' ? 'text-emerald-600' : 'text-rose-600'}">${bill.status}</span></div><p>${bill.paket} • ${bill.periode}</p><p class="text-base font-extrabold text-navy-900">${bill.nominal}</p></div>`;
         }
 
         function handleTicketSubmit(e) {
             e.preventDefault();
-            const nama = document.getElementById('tkt-nama').value.trim();
-            const jenis = document.getElementById('tkt-jenis').value;
-            showToast(`Laporan gangguan atas nama ${nama} (${jenis}) berhasil dikirim!`, 'success');
+            const nama = document.getElementById("tkt-nama").value.trim();
+            const id = document.getElementById("tkt-id").value.trim();
+            const jenis = document.getElementById("tkt-jenis").value;
+            const ket = document.getElementById("tkt-ket").value.trim() || "-";
+            const waText = `Halo Admin ARIE.NET, laporan gangguan:%0A*Nama:* ${nama}%0A*ID/HP:* ${id}%0A*Kendala:* ${jenis}%0A*Ket:* ${ket}`;
+            window.open(`https://wa.me/${NO_WA_ADMIN}?text=${waText}`, "_blank");
             e.target.reset();
         }
 
         function dismissPwaBanner() {
-            document.getElementById('pwa-banner').classList.add('hidden');
-        }
-        function openInstallModal() {
-            document.getElementById('modal-install').classList.remove('hidden');
+            document.getElementById("pwa-banner").classList.add("hidden");
         }
         function closeInstallModal() {
-            document.getElementById('modal-install').classList.add('hidden');
+            document.getElementById("modal-install").classList.add("hidden");
         }
-        function simulateInstallSuccess() {
-            closeInstallModal();
-            dismissPwaBanner();
-            showToast('Aplikasi ARIE.NET berhasil ditambahkan ke layar utama!', 'success');
+        async function triggerPwaInstall() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                await deferredPrompt.userChoice;
+                deferredPrompt = null;
+                dismissPwaBanner();
+            } else {
+                document.getElementById("modal-install").classList.remove("hidden");
+            }
         }
+
+        window.addEventListener("beforeinstallprompt", (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+        });
 
         let toastTimer;
-        function showToast(msg, type = 'info') {
-            const toast = document.getElementById('toast');
-            const icon = document.getElementById('toast-icon');
-            document.getElementById('toast-msg').textContent = msg;
-
-            icon.className = type === 'success'
-                ? 'fa-solid fa-circle-check text-emerald-400'
-                : 'fa-solid fa-circle-info text-electric-400';
-
-            toast.classList.remove('hidden');
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            document.getElementById("toast-msg").textContent = msg;
+            toast.classList.remove("hidden");
             clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => toast.classList.add('hidden'), 3500);
+            toastTimer = setTimeout(() => toast.classList.add("hidden"), 3000);
         }
 
-        window.addEventListener('DOMContentLoaded', () => {
-            navigateTo('beranda');
+        window.addEventListener("DOMContentLoaded", () => {
+            navigateTo("beranda");
+            if ("serviceWorker" in navigator) {
+                navigator.serviceWorker.register("/sw.js").catch(() => {});
+            }
         });
     </script>
 </body>
